@@ -1,0 +1,4 @@
+Add the Part 3 source files to your existing Part 1/2 WinForms project.
+Required references: System, System.Core, System.Data, System.Configuration, System.Drawing,
+System.Windows.Forms, CrystalDecisions.CrystalReports.Engine, CrystalDecisions.Shared,
+CrystalDecisions.Windows.Forms. Ensure the namespace matches your solution.

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="RecruitmentDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <xs:element name="RecruitmentDataSet" msdata:IsDataSet="true" msdata:MainDataTable="dtApplicantSummary">
+    <xs:complexType><xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="dtApplicantSummary"><xs:complexType><xs:sequence>
+        <xs:element name="ApplicantNumber" type="xs:string" minOccurs="0"/><xs:element name="FullName" type="xs:string" minOccurs="0"/>
+        <xs:element name="AccountName" type="xs:string" minOccurs="0"/><xs:element name="Classification" type="xs:string" minOccurs="0"/>
+        <xs:element name="LineOfBusiness" type="xs:string" minOccurs="0"/><xs:element name="CurrentStage" type="xs:string" minOccurs="0"/>
+        <xs:element name="OverallStatus" type="xs:string" minOccurs="0"/><xs:element name="InterviewerName" type="xs:string" minOccurs="0"/>
+        <xs:element name="DateApplied" type="xs:dateTime" minOccurs="0"/>
+      </xs:sequence></xs:complexType></xs:element>
+      <xs:element name="dtInterviewerPerformance"><xs:complexType><xs:sequence>
+        <xs:element name="InterviewerName" type="xs:string" minOccurs="0"/><xs:element name="TotalScreened" type="xs:int"/>
+        <xs:element name="TotalPassed" type="xs:int"/><xs:element name="TotalFailed" type="xs:int"/>
+        <xs:element name="PassRatePercentage" type="xs:decimal"/>
+      </xs:sequence></xs:complexType></xs:element>
+    </xs:choice></xs:complexType>
+  </xs:element>
+</xs:schema>
