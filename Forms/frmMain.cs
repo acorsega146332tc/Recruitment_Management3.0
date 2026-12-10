@@ -35,14 +35,15 @@ namespace CallCenterATS.Forms
 
             Nav("Dashboard", 220, () => Show(new ucDashboard()));
             Nav("Applicants", 330, () => Show(new ucApplicants()));
+            Nav("Hired", 440, () => Show(new ucHired()));
 
             if (UserSession.Role != "Interviewer")
-                Nav("Reports", 440, () => Show(new ucReports()));
+                Nav("Reports", 550, () => Show(new ucReports()));
 
             if (UserSession.IsAdmin)
             {
-                Nav("Accounts", 550, () => Show(new ucAccounts()));
-                Nav("User Management", 660, () => Show(new ucUsers()));
+                Nav("Accounts", 660, () => Show(new ucAccounts()));
+                Nav("User Management", 770, () => Show(new ucUsers()));
             }
 
             Button logout = new Button

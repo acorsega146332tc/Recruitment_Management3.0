@@ -30,7 +30,7 @@ namespace CallCenterATS.UserControls
             search.TextChanged += (s, e) => LoadRows();
             Controls.Add(search);
 
-            status.Items.AddRange(new object[] { "All", "Pending", "Passed", "Failed", "Hired" });
+            status.Items.AddRange(new object[] { "All", "Pending", "Passed", "Failed" });
             status.SelectedIndex = 0;
             status.SetBounds(265, 55, 130, 27);
             status.SelectedIndexChanged += (s, e) => LoadRows();
@@ -83,7 +83,8 @@ namespace CallCenterATS.UserControls
                   FROM Applicants a
                   JOIN CallCenterAccounts c ON c.AccountID=a.AccountID
                   JOIN Users u ON u.UserID=a.AssignedInterviewerID
-                  WHERE (@s='' OR a.ApplicantNumber LIKE @q OR a.FirstName LIKE @q OR a.LastName LIKE @q)
+                  WHERE a.OverallStatus <> 'Hired'
+                    AND (@s='' OR a.ApplicantNumber LIKE @q OR a.FirstName LIKE @q OR a.LastName LIKE @q)
                     AND (@st='All' OR a.OverallStatus=@st)
                     AND (@id=0 OR a.AssignedInterviewerID=@id)
                   ORDER BY a.DateApplied DESC",

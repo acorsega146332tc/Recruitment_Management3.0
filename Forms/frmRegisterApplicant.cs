@@ -11,8 +11,8 @@ namespace CallCenterATS.Forms
 {
     public class frmRegisterApplicant : Form
     {
-        TextBox first = new TextBox(), mi = new TextBox(), last = new TextBox(), email = new TextBox(), phone = new TextBox(), cl = new TextBox(), lob = new TextBox(), resume = new TextBox();
-        ComboBox account = new ComboBox(), interviewer = new ComboBox();
+        TextBox first = new TextBox(), mi = new TextBox(), last = new TextBox(), email = new TextBox(), phone = new TextBox(), lob = new TextBox(), resume = new TextBox();
+        ComboBox cl = new ComboBox(), account = new ComboBox(), interviewer = new ComboBox();
         string file = "";
 
         public frmRegisterApplicant()
@@ -28,6 +28,16 @@ namespace CallCenterATS.Forms
             Field("Email", email, y); y += 42;
             Field("Contact Number", phone, y); y += 42;
 
+            // 1. Classification Dropdown
+            LabelAt("Classification", y);
+            cl.SetBounds(190, y, 380, 27);
+            cl.DropDownStyle = ComboBoxStyle.DropDownList;
+            cl.Items.AddRange(new string[] { "Voice", "Non-Voice" });
+            cl.SelectedIndexChanged += ClassificationChanged;
+            Controls.Add(cl);
+            y += 42;
+
+            // 2. Account / Campaign Dropdown (Filtered by Classification)
             LabelAt("Account / Campaign", y);
             account.SetBounds(190, y, 380, 27);
             account.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -35,8 +45,10 @@ namespace CallCenterATS.Forms
             Controls.Add(account);
             y += 42;
 
-            Field("Classification", cl, y); cl.ReadOnly = true; y += 42;
-            Field("Line of Business", lob, y); y += 42;
+            // 3. Line of Business (Auto-filled from selected Account)
+            Field("Line of Business", lob, y);
+            lob.ReadOnly = true;
+            y += 42;
 
             LabelAt("Assigned Interviewer", y);
             interviewer.SetBounds(190, y, 380, 27);
@@ -44,7 +56,6 @@ namespace CallCenterATS.Forms
             Controls.Add(interviewer);
             y += 42;
 
-            // Shorten resume textbox to 290px so the Browse button sits cleanly beside it!
             LabelAt("Resume", y);
             resume.SetBounds(190, y, 290, 27);
             resume.ReadOnly = true;
@@ -101,28 +112,43 @@ namespace CallCenterATS.Forms
 
         void LoadLookups()
         {
-            DataTable a = DbHelper.GetTable("SELECT AccountID,AccountName FROM CallCenterAccounts WHERE IsActive=1");
-            account.DataSource = a;
-            account.DisplayMember = "AccountName";
-            account.ValueMember = "AccountID";
-
             DataTable i = DbHelper.GetTable("SELECT UserID,FullName FROM Users WHERE IsActive=1 AND Role='Interviewer'");
             interviewer.DataSource = i;
             interviewer.DisplayMember = "FullName";
             interviewer.ValueMember = "UserID";
+
+            if (cl.Items.Count > 0)
+                cl.SelectedIndex = 0;
+        }
+
+        void ClassificationChanged(object s, EventArgs e)
+        {
+            if (cl.SelectedItem == null) return;
+
+            string selectedClass = cl.SelectedItem.ToString();
+            DataTable a = DbHelper.GetTable(
+                "SELECT AccountID, AccountName, LineOfBusiness FROM CallCenterAccounts WHERE IsActive=1 AND Classification=@cl",
+                DbHelper.P("@cl", selectedClass)
+            );
+
+            account.DataSource = null;
+            lob.Text = "";
+
+            if (a.Rows.Count > 0)
+            {
+                account.DataSource = a;
+                account.DisplayMember = "AccountName";
+                account.ValueMember = "AccountID";
+                account.SelectedIndex = 0;
+                AccountChanged(null, EventArgs.Empty);
+            }
         }
 
         void AccountChanged(object s, EventArgs e)
         {
-            int id;
-            if (account.SelectedValue != null && int.TryParse(account.SelectedValue.ToString(), out id))
+            if (account.SelectedItem is DataRowView row)
             {
-                DataTable d = DbHelper.GetTable("SELECT Classification,LineOfBusiness FROM CallCenterAccounts WHERE AccountID=@id", DbHelper.P("@id", id));
-                if (d.Rows.Count > 0)
-                {
-                    cl.Text = d.Rows[0]["Classification"].ToString();
-                    lob.Text = d.Rows[0]["LineOfBusiness"].ToString();
-                }
+                lob.Text = row["LineOfBusiness"].ToString();
             }
         }
 
@@ -190,19 +216,29 @@ namespace CallCenterATS.Forms
                                 id = Convert.ToInt32(q.ExecuteScalar());
                             }
 
-                            string[] names = { "Initial Screening", "Assessment / Exam", "Initial Interview", "Final Interview", "Job Offer" };
+                            string[] names = {
+                                "Initial Screening",
+                                "Assessment / Exam",
+                                "Initial Interview",
+                                "Final Interview",
+                                "Job Offer"
+                            };
                             for (int n = 0; n < 5; n++)
                             {
-                                using (SqlCommand q = new SqlCommand("INSERT PipelineEvaluations(ApplicantID,StageNumber,StageName,Status) VALUES(@id,@n,@name,'Pending')", c, tx))
+                                using (SqlCommand q = new SqlCommand("INSERT INTO PipelineEvaluations(ApplicantID,StageNumber,StageName,Status) VALUES(@id,@o,@n,'Pending')", c, tx))
                                 {
                                     q.Parameters.AddWithValue("@id", id);
-                                    q.Parameters.AddWithValue("@n", n + 1);
-                                    q.Parameters.AddWithValue("@name", names[n]);
+                                    q.Parameters.AddWithValue("@o", n + 1);
+                                    q.Parameters.AddWithValue("@n", names[n]);
                                     q.ExecuteNonQuery();
                                 }
                             }
 
+
                             tx.Commit();
+                            MessageBox.Show("Applicant registered: " + no);
+                            DialogResult = DialogResult.OK;
+                            Close();
                         }
                         catch
                         {
@@ -211,14 +247,11 @@ namespace CallCenterATS.Forms
                         }
                     }
                 }
-
-                MessageBox.Show("Applicant saved: " + no);
-                DialogResult = DialogResult.OK;
-                Close();
             }
+
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Save error");
+                MessageBox.Show("Error saving applicant: " + ex.Message);
             }
         }
     }

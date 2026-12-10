@@ -58,7 +58,7 @@ namespace CallCenterATS.UserControls
             Controls.Add(btnLoad);
 
             crystalReportViewer1.Name = "crystalReportViewer1";
-            crystalReportViewer1.SetBounds(15, 100, 950, 560);
+            crystalReportViewer1.SetBounds(15, 100, Width - 30, Height - 115);
             crystalReportViewer1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             crystalReportViewer1.ToolPanelView = CrystalDecisions.Windows.Forms.ToolPanelViewType.None;
             Controls.Add(crystalReportViewer1);
@@ -140,6 +140,7 @@ namespace CallCenterATS.UserControls
             report.SetDataSource(dt);
             crystalReportViewer1.ReportSource = report;
             crystalReportViewer1.Refresh();
+            crystalReportViewer1.Zoom(1);
         }
 
         protected override void Dispose(bool disposing)

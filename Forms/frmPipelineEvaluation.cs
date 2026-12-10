@@ -20,6 +20,7 @@ namespace CallCenterATS.Forms
         private readonly Button[] save = new Button[5];
         private readonly Label[] stageLabels = new Label[5];
         private string resumePath;
+        private bool isHired = false;
 
         public frmPipelineEvaluation(int id)
         {
@@ -89,13 +90,13 @@ namespace CallCenterATS.Forms
                          c.AccountName, c.Classification, a.CurrentStage, a.OverallStatus, a.ResumePath, a.AssignedInterviewerID
                   FROM Applicants a JOIN CallCenterAccounts c ON a.AccountID=c.AccountID WHERE a.ApplicantID=@id",
                 DbHelper.P("@id", applicantId));
-
             if (dt.Rows.Count == 0) throw new InvalidOperationException("Applicant not found.");
-            DataRow r = dt.Rows[0];
 
+            DataRow r = dt.Rows[0];
             if (UserSession.Role == "Interviewer" && Convert.ToInt32(r["AssignedInterviewerID"]) != UserSession.UserID)
                 throw new UnauthorizedAccessException("You can only view applicants assigned to you.");
 
+            isHired = r["OverallStatus"].ToString() == "Hired";
             lblHeader.Text = r["ApplicantNumber"] + " | " + r["FullName"] + " | " + r["AccountName"] + " (" + r["Classification"] + ") | " + r["CurrentStage"];
             ThemeManager.StatusLabel(lblStatus, r["OverallStatus"].ToString());
             resumePath = r["ResumePath"].ToString();
@@ -108,23 +109,39 @@ namespace CallCenterATS.Forms
                 DbHelper.P("@id", applicantId));
 
             bool unlocked = true;
+            bool canEvaluate = !isHired && (UserSession.CanManage || UserSession.Role == "Interviewer");
+
             foreach (DataRow r in dt.Rows)
             {
                 int i = Convert.ToInt32(r["StageNumber"]) - 1;
                 statuses[i].SelectedItem = r["Status"].ToString();
                 remarks[i].Text = r["Remarks"].ToString();
-                statuses[i].Enabled = unlocked;
-                remarks[i].Enabled = unlocked;
-                save[i].Enabled = unlocked && UserSession.CanManage;
+
+                bool stageEditable = unlocked && canEvaluate;
+                statuses[i].Enabled = stageEditable;
+
+                // Keep remarks box enabled so users can scroll/read interviewer feedback even after Hired
+                remarks[i].Enabled = true;
+                remarks[i].ReadOnly = !stageEditable;
+
+                save[i].Enabled = stageEditable;
+                save[i].Visible = !isHired;
+
                 if (r["Status"].ToString() != "Passed") unlocked = false;
             }
         }
 
         private void SaveStage(int index)
         {
-            if (!UserSession.CanManage)
+            if (isHired)
             {
-                MessageBox.Show("Only Admin or Recruitment Manager can evaluate stages.");
+                MessageBox.Show("This applicant is already Hired. Stages can no longer be modified.");
+                return;
+            }
+
+            if (!UserSession.CanManage && UserSession.Role != "Interviewer")
+            {
+                MessageBox.Show("You do not have permission to evaluate stages.");
                 return;
             }
 
@@ -159,7 +176,6 @@ namespace CallCenterATS.Forms
 
                         string overall = status == "Failed" ? "Failed" : (index == 4 && status == "Passed" ? "Hired" : "Pending");
                         string current = status == "Failed" ? "Stage " + (index + 1) + " - " + stages[index] : (index == 4 ? "Hired" : stages[Math.Min(index + 1, 4)]);
-
                         using (var cmd = new SqlCommand(@"UPDATE Applicants SET OverallStatus=@overall,CurrentStage=@current WHERE ApplicantID=@id", cn, tx))
                         {
                             cmd.Parameters.AddWithValue("@overall", overall);
@@ -200,14 +216,12 @@ namespace CallCenterATS.Forms
                 MessageBox.Show("No resume is attached.");
                 return;
             }
-
             string full = Path.Combine(Application.StartupPath, resumePath);
             if (!File.Exists(full))
             {
                 MessageBox.Show("Resume file was not found: " + full);
                 return;
             }
-
             Process.Start(new ProcessStartInfo(full) { UseShellExecute = true });
         }
     }
