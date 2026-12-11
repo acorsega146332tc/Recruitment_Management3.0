@@ -1,154 +1,185 @@
 using System;
 using System.Data;
+using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
-using CrystalDecisions.CrystalReports.Engine;
 using CallCenterATS.DataAccess;
 using CallCenterATS.Helpers;
+using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Windows.Forms;
 
 namespace CallCenterATS.UserControls
 {
     public class ucReports : UserControl
     {
-        private DateTimePicker dtFrom = new DateTimePicker(), dtTo = new DateTimePicker();
-        private ComboBox cboReport = new ComboBox(), cboAccount = new ComboBox(), cboClass = new ComboBox(), cboStatus = new ComboBox();
-        private Button btnLoad = new Button();
-        private CrystalDecisions.Windows.Forms.CrystalReportViewer crystalReportViewer1 = new CrystalDecisions.Windows.Forms.CrystalReportViewer();
-        private ReportDocument report;
+        ComboBox cmbReportType = new ComboBox();
+        ComboBox cmbAccount = new ComboBox();
+        DateTimePicker dtpFrom = new DateTimePicker();
+        DateTimePicker dtpTo = new DateTimePicker();
+        CrystalReportViewer viewer = new CrystalReportViewer();
+        ReportDocument currentReport = null;
 
         public ucReports()
         {
             Dock = DockStyle.Fill;
-            Height = 700;
 
-            AddLabel("Report", 15, 18);
-            cboReport.Items.AddRange(new object[] { "Applicant Summary", "Interviewer Performance" });
-            cboReport.SelectedIndex = 0;
-            cboReport.SetBounds(85, 15, 195, 28);
-            Controls.Add(cboReport);
+            Controls.Add(new Label
+            {
+                Text = "Recruitment Reports",
+                Left = 20,
+                Top = 15,
+                AutoSize = true,
+                Font = new Font("Segoe UI", 18, FontStyle.Bold)
+            });
 
-            AddLabel("From", 300, 18);
-            dtFrom.Format = DateTimePickerFormat.Short;
-            dtFrom.SetBounds(348, 15, 130, 28);
-            dtFrom.Value = DateTime.Today.AddMonths(-1);
-            Controls.Add(dtFrom);
+            Controls.Add(new Label { Text = "Report Type:", Left = 20, Top = 58, AutoSize = true, Font = new Font("Segoe UI", 10, FontStyle.Bold) });
+            cmbReportType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbReportType.Font = new Font("Segoe UI", 10.5f);
+            cmbReportType.Items.AddRange(new object[]
+            {
+                "All Applicants Summary",
+                "Hired Candidates Report",
+                "Pending / Ongoing Applicants",
+                "Failed Applicants Report"
+            });
+            cmbReportType.SelectedIndex = 0;
+            cmbReportType.SetBounds(115, 54, 210, 30);
+            Controls.Add(cmbReportType);
 
-            AddLabel("To", 495, 18);
-            dtTo.Format = DateTimePickerFormat.Short;
-            dtTo.SetBounds(525, 15, 130, 28);
-            dtTo.Value = DateTime.Today;
-            Controls.Add(dtTo);
+            Controls.Add(new Label { Text = "Account:", Left = 340, Top = 58, AutoSize = true, Font = new Font("Segoe UI", 10, FontStyle.Bold) });
+            cmbAccount.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbAccount.Font = new Font("Segoe UI", 10.5f);
+            cmbAccount.DropDownWidth = 340;
+            cmbAccount.SetBounds(410, 54, 270, 30);
+            Controls.Add(cmbAccount);
 
-            cboAccount.SetBounds(15, 55, 180, 28);
-            Controls.Add(cboAccount);
+            Controls.Add(new Label { Text = "From:", Left = 695, Top = 58, AutoSize = true, Font = new Font("Segoe UI", 10, FontStyle.Bold) });
+            dtpFrom.Format = DateTimePickerFormat.Short;
+            dtpFrom.Font = new Font("Segoe UI", 10.5f);
+            dtpFrom.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+            dtpFrom.SetBounds(742, 54, 115, 30);
+            Controls.Add(dtpFrom);
 
-            cboClass.Items.AddRange(new object[] { "All", "Voice", "Non-Voice" });
-            cboClass.SelectedIndex = 0;
-            cboClass.SetBounds(205, 55, 130, 28);
-            Controls.Add(cboClass);
+            Controls.Add(new Label { Text = "To:", Left = 870, Top = 58, AutoSize = true, Font = new Font("Segoe UI", 10, FontStyle.Bold) });
+            dtpTo.Format = DateTimePickerFormat.Short;
+            dtpTo.Font = new Font("Segoe UI", 10.5f);
+            dtpTo.Value = DateTime.Now;
+            dtpTo.SetBounds(900, 54, 115, 30);
+            Controls.Add(dtpTo);
 
-            cboStatus.Items.AddRange(new object[] { "All", "Pending", "Passed", "Failed", "Hired" });
-            cboStatus.SelectedIndex = 0;
-            cboStatus.SetBounds(345, 55, 130, 28);
-            Controls.Add(cboStatus);
+            Button btnGenerate = new Button
+            {
+                Text = "Generate Report",
+                Left = 1030,
+                Top = 49,
+                Width = 165,
+                Height = 40,
+                Cursor = Cursors.Hand
+            };
+            ThemeManager.Button(btnGenerate, true);
+            btnGenerate.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            btnGenerate.FlatAppearance.MouseOverBackColor = Color.FromArgb(21, 128, 61);
+            btnGenerate.Click += (s, e) => GenerateReport();
+            Controls.Add(btnGenerate);
 
-            btnLoad.Text = "Generate Report";
-            btnLoad.SetBounds(490, 50, 165, 38);
-            btnLoad.Click += (s, e) => Generate();
-            ThemeManager.Button(btnLoad, true);
-            Controls.Add(btnLoad);
-
-            crystalReportViewer1.Name = "crystalReportViewer1";
-            crystalReportViewer1.SetBounds(15, 100, Width - 30, Height - 115);
-            crystalReportViewer1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            crystalReportViewer1.ToolPanelView = CrystalDecisions.Windows.Forms.ToolPanelViewType.None;
-            Controls.Add(crystalReportViewer1);
+            viewer.SetBounds(20, 105, ClientSize.Width - 40, ClientSize.Height - 125);
+            viewer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            viewer.ToolPanelView = ToolPanelViewType.None;
+            viewer.ShowLogo = false;
+            Controls.Add(viewer);
 
             LoadAccounts();
+
+            Load += (s, e) => BeginInvoke(new Action(GenerateReport));
         }
 
-        private void AddLabel(string text, int x, int y)
+        void LoadAccounts()
         {
-            Controls.Add(new Label { Text = text, Left = x, Top = y + 3, AutoSize = true });
+            DataTable dt = DbHelper.GetTable("SELECT 0 AS AccountID, 'All Accounts' AS AccountName UNION ALL SELECT AccountID, AccountName FROM CallCenterAccounts ORDER BY AccountName");
+            cmbAccount.DisplayMember = "AccountName";
+            cmbAccount.ValueMember = "AccountID";
+            cmbAccount.DataSource = dt;
         }
 
-        private void LoadAccounts()
+        void GenerateReport()
         {
-            DataTable dt = DbHelper.GetTable("SELECT AccountID,AccountName FROM CallCenterAccounts WHERE IsActive=1 ORDER BY AccountName");
-            var all = dt.NewRow();
-            all["AccountID"] = 0;
-            all["AccountName"] = "All";
-            dt.Rows.InsertAt(all, 0);
-            cboAccount.DataSource = dt;
-            cboAccount.DisplayMember = "AccountName";
-            cboAccount.ValueMember = "AccountID";
-        }
-
-        private void Generate()
-        {
-            if (dtFrom.Value.Date > dtTo.Value.Date)
+            Cursor = Cursors.WaitCursor;
+            try
             {
-                MessageBox.Show("From date must not be after To date.");
-                return;
-            }
+                string statusFilter = "";
+                if (cmbReportType.Text == "Hired Candidates Report")
+                    statusFilter = " AND a.OverallStatus = 'Hired'";
+                else if (cmbReportType.Text == "Pending / Ongoing Applicants")
+                    statusFilter = " AND a.OverallStatus = 'Pending'";
+                else if (cmbReportType.Text == "Failed Applicants Report")
+                    statusFilter = " AND a.OverallStatus = 'Failed'";
 
-            string file = cboReport.SelectedIndex == 0 ? "rptApplicantSummary.rpt" : "rptInterviewerPerformance.rpt";
-            string path = System.IO.Path.Combine(Application.StartupPath, "Reports", file);
-            if (!System.IO.File.Exists(path))
-            {
-                MessageBox.Show("Create " + file + " in the Crystal Reports designer, then place it in the Reports folder.");
-                return;
-            }
+                int accountId = cmbAccount.SelectedValue != null ? Convert.ToInt32(cmbAccount.SelectedValue) : 0;
 
-            DataTable dt;
-            if (cboReport.SelectedIndex == 0)
-            {
-                dt = DbHelper.GetTable(
-                    @"SELECT a.ApplicantNumber,CONCAT(a.FirstName,' ',ISNULL(a.MiddleInitial+' ',''),a.LastName) FullName,
-                             c.AccountName,c.Classification,c.LineOfBusiness,a.CurrentStage,a.OverallStatus,u.FullName InterviewerName,a.DateApplied
-                      FROM Applicants a JOIN CallCenterAccounts c ON c.AccountID=a.AccountID JOIN Users u ON u.UserID=a.AssignedInterviewerID
-                      WHERE a.DateApplied>=@from AND a.DateApplied<DATEADD(day,1,@to)
-                        AND (@account=0 OR c.AccountID=@account) AND (@class='All' OR c.Classification=@class)
-                        AND (@status='All' OR a.OverallStatus=@status)
-                        AND (@interviewer=0 OR a.AssignedInterviewerID=@interviewer) ORDER BY a.DateApplied DESC",
-                    DbHelper.P("@from", dtFrom.Value.Date),
-                    DbHelper.P("@to", dtTo.Value.Date),
-                    DbHelper.P("@account", cboAccount.SelectedValue),
-                    DbHelper.P("@class", cboClass.Text),
-                    DbHelper.P("@status", cboStatus.Text),
-                    DbHelper.P("@interviewer", UserSession.Role == "Interviewer" ? UserSession.UserID : 0)
+                DataTable dt = DbHelper.GetTable(
+                    $@"SELECT a.ApplicantNumber,
+                              CONCAT(a.FirstName,' ',ISNULL(a.MiddleInitial+' ',''),a.LastName) AS FullName,
+                              c.AccountName,
+                              c.Classification,
+                              c.LineOfBusiness,
+                              ISNULL(u.FullName, 'Unassigned') AS AssignedInterviewer,
+                              a.CurrentStage,
+                              a.OverallStatus,
+                              CONVERT(VARCHAR(10), a.DateApplied, 101) AS DateApplied
+                       FROM Applicants a
+                       LEFT JOIN CallCenterAccounts c ON c.AccountID = a.AccountID
+                       LEFT JOIN Users u ON u.UserID = a.AssignedInterviewerID
+                       WHERE CAST(a.DateApplied AS DATE) BETWEEN @from AND @to
+                         AND (@acc = 0 OR a.AccountID = @acc)
+                         {statusFilter}
+                       ORDER BY a.DateApplied DESC",
+                    DbHelper.P("@from", dtpFrom.Value.Date),
+                    DbHelper.P("@to", dtpTo.Value.Date),
+                    DbHelper.P("@acc", accountId)
                 );
-            }
-            else
-            {
-                dt = DbHelper.GetTable(
-                    @"SELECT u.FullName InterviewerName,COUNT(DISTINCT a.ApplicantID) TotalScreened,
-                             SUM(CASE WHEN p.Status='Passed' THEN 1 ELSE 0 END) TotalPassed,
-                             SUM(CASE WHEN p.Status='Failed' THEN 1 ELSE 0 END) TotalFailed,
-                             CAST(100.0*SUM(CASE WHEN p.Status='Passed' THEN 1 ELSE 0 END)/NULLIF(COUNT(p.EvalID),0) AS DECIMAL(8,2)) PassRatePercentage
-                      FROM Users u LEFT JOIN Applicants a ON a.AssignedInterviewerID=u.UserID AND a.DateApplied>=@from AND a.DateApplied<DATEADD(day,1,@to)
-                      LEFT JOIN PipelineEvaluations p ON p.ApplicantID=a.ApplicantID AND p.EvaluatedBy=u.UserID
-                      WHERE u.Role='Interviewer' GROUP BY u.FullName ORDER BY u.FullName",
-                    DbHelper.P("@from", dtFrom.Value.Date),
-                    DbHelper.P("@to", dtTo.Value.Date)
-                );
-            }
 
-            report?.Close();
-            report?.Dispose();
-            report = new ReportDocument();
-            report.Load(path);
-            report.SetDataSource(dt);
-            crystalReportViewer1.ReportSource = report;
-            crystalReportViewer1.Refresh();
-            crystalReportViewer1.Zoom(1);
+                dt.TableName = "ApplicantReportTable";
+
+                string rptPath = Path.Combine(Application.StartupPath, "Reports", "rptApplicants.rpt");
+                if (!File.Exists(rptPath))
+                    rptPath = Path.Combine(Application.StartupPath, "rptApplicants.rpt");
+
+                if (!File.Exists(rptPath))
+                {
+                    MessageBox.Show("Report file not found at: " + rptPath, "Missing Report", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (currentReport != null)
+                {
+                    currentReport.Close();
+                    currentReport.Dispose();
+                }
+
+                currentReport = new ReportDocument();
+                currentReport.Load(rptPath);
+                currentReport.SetDataSource(dt);
+                currentReport.SetParameterValue("pReportTitle", cmbReportType.Text);
+                currentReport.SetParameterValue("pDateRange", $"{dtpFrom.Value:MMM dd, yyyy} - {dtpTo.Value:MMM dd, yyyy}");
+
+                viewer.ReportSource = currentReport;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error generating report: " + ex.Message, "Report Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+            }
         }
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing)
+            if (disposing && currentReport != null)
             {
-                report?.Close();
-                report?.Dispose();
+                currentReport.Close();
+                currentReport.Dispose();
             }
             base.Dispose(disposing);
         }

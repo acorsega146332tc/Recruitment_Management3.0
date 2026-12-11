@@ -87,14 +87,16 @@ namespace CallCenterATS.Forms
         {
             DataTable dt = DbHelper.GetTable(
                 @"SELECT a.ApplicantNumber, CONCAT(a.FirstName,' ',ISNULL(a.MiddleInitial+' ',''),a.LastName) FullName,
-                         c.AccountName, c.Classification, a.CurrentStage, a.OverallStatus, a.ResumePath, a.AssignedInterviewerID
-                  FROM Applicants a JOIN CallCenterAccounts c ON a.AccountID=c.AccountID WHERE a.ApplicantID=@id",
+                         c.AccountName, c.Classification, a.CurrentStage, a.OverallStatus,
+                         a.ResumePath, a.AssignedInterviewerID
+                  FROM Applicants a
+                  LEFT JOIN CallCenterAccounts c ON a.AccountID=c.AccountID
+                  WHERE a.ApplicantID=@id",
                 DbHelper.P("@id", applicantId));
+
             if (dt.Rows.Count == 0) throw new InvalidOperationException("Applicant not found.");
 
             DataRow r = dt.Rows[0];
-            if (UserSession.Role == "Interviewer" && Convert.ToInt32(r["AssignedInterviewerID"]) != UserSession.UserID)
-                throw new UnauthorizedAccessException("You can only view applicants assigned to you.");
 
             isHired = r["OverallStatus"].ToString() == "Hired";
             lblHeader.Text = r["ApplicantNumber"] + " | " + r["FullName"] + " | " + r["AccountName"] + " (" + r["Classification"] + ") | " + r["CurrentStage"];
@@ -162,7 +164,7 @@ namespace CallCenterATS.Forms
                         using (var cmd = new SqlCommand(
                             @"UPDATE PipelineEvaluations SET Status=@status,Remarks=@remarks,EvaluatedBy=@by,EvaluatedDate=GETDATE()
                               WHERE ApplicantID=@id AND StageNumber=@stage AND (@stage=1 OR EXISTS
-                              (SELECT 1 FROM PipelineEvaluations p WHERE p.ApplicantID=@id AND p.StageNumber=@previous AND p.Status='Passed'))", cn, tx))
+                                  (SELECT 1 FROM PipelineEvaluations p WHERE p.ApplicantID=@id AND p.StageNumber=@previous AND p.Status='Passed'))", cn, tx))
                         {
                             cmd.Parameters.AddWithValue("@status", status);
                             cmd.Parameters.AddWithValue("@remarks", remarks[index].Text);
@@ -180,6 +182,7 @@ namespace CallCenterATS.Forms
                         {
                             cmd.Parameters.AddWithValue("@overall", overall);
                             cmd.Parameters.AddWithValue("@current", current);
+                            cmd.Parameters.AddWithValue("@id", applicantId);
                             cmd.Parameters.AddWithValue("@id", applicantId);
                             cmd.ExecuteNonQuery();
                         }

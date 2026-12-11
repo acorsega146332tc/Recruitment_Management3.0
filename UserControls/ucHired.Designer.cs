@@ -34,9 +34,9 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(304, 450);
             this.Name = "ucHired";
-            this.Text = "ucHired";
+            this.Size = new System.Drawing.Size(304, 450);
+            this.Load += new System.EventHandler(this.ucHired_Load);
             this.ResumeLayout(false);
 
         }

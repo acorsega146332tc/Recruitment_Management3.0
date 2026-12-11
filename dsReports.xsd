@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsReports" targetNamespace="http://tempuri.org/dsReports.xsd" xmlns:mstns="http://tempuri.org/dsReports.xsd" xmlns="http://tempuri.org/dsReports.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsReports" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="dsReports" msprop:Generator_DataSetName="dsReports">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ApplicantReportTable" msprop:Generator_RowEvHandlerName="ApplicantReportTableRowChangeEventHandler" msprop:Generator_RowDeletedName="ApplicantReportTableRowDeleted" msprop:Generator_RowDeletingName="ApplicantReportTableRowDeleting" msprop:Generator_RowEvArgName="ApplicantReportTableRowChangeEvent" msprop:Generator_TablePropName="ApplicantReportTable" msprop:Generator_RowChangedName="ApplicantReportTableRowChanged" msprop:Generator_RowChangingName="ApplicantReportTableRowChanging" msprop:Generator_TableClassName="ApplicantReportTableDataTable" msprop:Generator_RowClassName="ApplicantReportTableRow" msprop:Generator_TableVarName="tableApplicantReportTable" msprop:Generator_UserTableName="ApplicantReportTable">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ApplicantNumber" msprop:Generator_ColumnPropNameInRow="ApplicantNumber" msprop:Generator_ColumnPropNameInTable="ApplicantNumberColumn" msprop:Generator_ColumnVarNameInTable="columnApplicantNumber" msprop:Generator_UserColumnName="ApplicantNumber" type="xs:string" minOccurs="0" />
+              <xs:element name="FullName" msprop:Generator_ColumnPropNameInRow="FullName" msprop:Generator_ColumnPropNameInTable="FullNameColumn" msprop:Generator_ColumnVarNameInTable="columnFullName" msprop:Generator_UserColumnName="FullName" type="xs:string" minOccurs="0" />
+              <xs:element name="AccountName" msprop:Generator_ColumnPropNameInRow="AccountName" msprop:Generator_ColumnPropNameInTable="AccountNameColumn" msprop:Generator_ColumnVarNameInTable="columnAccountName" msprop:Generator_UserColumnName="AccountName" type="xs:string" minOccurs="0" />
+              <xs:element name="Classification" msprop:Generator_ColumnPropNameInRow="Classification" msprop:Generator_ColumnPropNameInTable="ClassificationColumn" msprop:Generator_ColumnVarNameInTable="columnClassification" msprop:Generator_UserColumnName="Classification" type="xs:string" minOccurs="0" />
+              <xs:element name="LineOfBusiness" msprop:Generator_ColumnPropNameInRow="LineOfBusiness" msprop:Generator_ColumnPropNameInTable="LineOfBusinessColumn" msprop:Generator_ColumnVarNameInTable="columnLineOfBusiness" msprop:Generator_UserColumnName="LineOfBusiness" type="xs:string" minOccurs="0" />
+              <xs:element name="AssignedInterviewer" msprop:Generator_ColumnPropNameInRow="AssignedInterviewer" msprop:Generator_ColumnPropNameInTable="AssignedInterviewerColumn" msprop:Generator_ColumnVarNameInTable="columnAssignedInterviewer" msprop:Generator_UserColumnName="AssignedInterviewer" type="xs:string" minOccurs="0" />
+              <xs:element name="CurrentStage" msprop:Generator_ColumnPropNameInRow="CurrentStage" msprop:Generator_ColumnPropNameInTable="CurrentStageColumn" msprop:Generator_ColumnVarNameInTable="columnCurrentStage" msprop:Generator_UserColumnName="CurrentStage" type="xs:string" minOccurs="0" />
+              <xs:element name="OverallStatus" msprop:Generator_ColumnPropNameInRow="OverallStatus" msprop:Generator_ColumnPropNameInTable="OverallStatusColumn" msprop:Generator_ColumnVarNameInTable="columnOverallStatus" msprop:Generator_UserColumnName="OverallStatus" type="xs:string" minOccurs="0" />
+              <xs:element name="DateApplied" msprop:Generator_ColumnPropNameInRow="DateApplied" msprop:Generator_ColumnPropNameInTable="DateAppliedColumn" msprop:Generator_ColumnVarNameInTable="columnDateApplied" msprop:Generator_UserColumnName="DateApplied" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
