@@ -2,171 +2,77 @@ using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
-using System.Drawing;
 using System.Windows.Forms;
 using CallCenterATS.DataAccess;
-using CallCenterATS.Helpers;
 
 namespace CallCenterATS.Forms
 {
-    public class frmRegisterApplicant : Form
+    public partial class frmRegisterApplicant : Form
     {
-        TextBox first = new TextBox(), mi = new TextBox(), last = new TextBox(), email = new TextBox(), phone = new TextBox(), lob = new TextBox(), resume = new TextBox();
-        ComboBox cl = new ComboBox(), account = new ComboBox(), interviewer = new ComboBox();
         string file = "";
 
         public frmRegisterApplicant()
         {
-            Text = "Register Applicant";
-            Size = new Size(650, 650);
-            StartPosition = FormStartPosition.CenterParent;
-
-            int y = 20;
-            Field("First Name", first, y); y += 42;
-            Field("Middle Initial", mi, y); y += 42;
-            Field("Last Name", last, y); y += 42;
-            Field("Email", email, y); y += 42;
-            Field("Contact Number", phone, y); y += 42;
-
-            // 1. Classification Dropdown
-            LabelAt("Classification", y);
-            cl.SetBounds(190, y, 380, 27);
-            cl.DropDownStyle = ComboBoxStyle.DropDownList;
-            cl.Items.AddRange(new string[] { "Voice", "Non-Voice" });
-            cl.SelectedIndexChanged += ClassificationChanged;
-            Controls.Add(cl);
-            y += 42;
-
-            // 2. Account / Campaign Dropdown (Filtered by Classification)
-            LabelAt("Account / Campaign", y);
-            account.SetBounds(190, y, 380, 27);
-            account.DropDownStyle = ComboBoxStyle.DropDownList;
-            account.SelectedIndexChanged += AccountChanged;
-            Controls.Add(account);
-            y += 42;
-
-            // 3. Line of Business (Auto-filled from selected Account)
-            Field("Line of Business", lob, y);
-            lob.ReadOnly = true;
-            y += 42;
-
-            LabelAt("Assigned Interviewer", y);
-            interviewer.SetBounds(190, y, 380, 27);
-            interviewer.DropDownStyle = ComboBoxStyle.DropDownList;
-            Controls.Add(interviewer);
-            y += 42;
-
-            LabelAt("Resume", y);
-            resume.SetBounds(190, y, 290, 27);
-            resume.ReadOnly = true;
-            Controls.Add(resume);
-
-            Button browse = new Button
-            {
-                Text = "Browse...",
-                Left = 490,
-                Top = y - 1,
-                Width = 80,
-                Height = 29
-            };
-            browse.Click += Browse;
-            Controls.Add(browse);
-
-            Button save = new Button
-            {
-                Text = "Save Applicant",
-                Left = 340,
-                Top = 545,
-                Width = 140,
-                Height = 38
-            };
-            ThemeManager.Button(save, true);
-            save.Click += Save;
-            Controls.Add(save);
-
-            Button cancel = new Button
-            {
-                Text = "Cancel",
-                Left = 490,
-                Top = 545,
-                Width = 80,
-                Height = 38
-            };
-            cancel.Click += (s, e) => Close();
-            Controls.Add(cancel);
-
+            InitializeComponent();
             LoadLookups();
-        }
-
-        void LabelAt(string s, int y)
-        {
-            Controls.Add(new Label { Text = s, Left = 25, Top = y + 5, Width = 155 });
-        }
-
-        void Field(string s, TextBox t, int y)
-        {
-            LabelAt(s, y);
-            t.SetBounds(190, y, 380, 27);
-            Controls.Add(t);
         }
 
         void LoadLookups()
         {
             DataTable i = DbHelper.GetTable("SELECT UserID,FullName FROM Users WHERE IsActive=1 AND Role='Interviewer'");
-            interviewer.DataSource = i;
-            interviewer.DisplayMember = "FullName";
-            interviewer.ValueMember = "UserID";
+            cmbInterviewer.DataSource = i;
+            cmbInterviewer.DisplayMember = "FullName";
+            cmbInterviewer.ValueMember = "UserID";
 
-            if (cl.Items.Count > 0)
-                cl.SelectedIndex = 0;
+            if (cmbClassification.Items.Count > 0)
+                cmbClassification.SelectedIndex = 0;   // fires cmbClassification_SelectedIndexChanged
         }
 
-        void ClassificationChanged(object s, EventArgs e)
+        void cmbClassification_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cl.SelectedItem == null) return;
+            if (cmbClassification.SelectedItem == null) return;
 
-            string selectedClass = cl.SelectedItem.ToString();
             DataTable a = DbHelper.GetTable(
                 "SELECT AccountID, AccountName, LineOfBusiness FROM CallCenterAccounts WHERE IsActive=1 AND Classification=@cl",
-                DbHelper.P("@cl", selectedClass)
-            );
+                DbHelper.P("@cl", cmbClassification.SelectedItem.ToString()));
 
-            account.DataSource = null;
-            lob.Text = "";
+            cmbAccount.DataSource = null;
+            txtLob.Text = "";
 
             if (a.Rows.Count > 0)
             {
-                account.DataSource = a;
-                account.DisplayMember = "AccountName";
-                account.ValueMember = "AccountID";
-                account.SelectedIndex = 0;
-                AccountChanged(null, EventArgs.Empty);
+                cmbAccount.DataSource = a;
+                cmbAccount.DisplayMember = "AccountName";
+                cmbAccount.ValueMember = "AccountID";
+                cmbAccount.SelectedIndex = 0;
+                cmbAccount_SelectedIndexChanged(null, EventArgs.Empty);
             }
         }
 
-        void AccountChanged(object s, EventArgs e)
+        void cmbAccount_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (account.SelectedItem is DataRowView row)
-            {
-                lob.Text = row["LineOfBusiness"].ToString();
-            }
+            if (cmbAccount.SelectedItem is DataRowView row)
+                txtLob.Text = row["LineOfBusiness"].ToString();
         }
 
-        void Browse(object s, EventArgs e)
+        void btnBrowse_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog d = new OpenFileDialog { Filter = "Resume (*.pdf;*.docx)|*.pdf;*.docx" })
             {
                 if (d.ShowDialog() == DialogResult.OK)
                 {
                     file = d.FileName;
-                    resume.Text = Path.GetFileName(file);
+                    txtResume.Text = Path.GetFileName(file);
                 }
             }
         }
 
-        void Save(object s, EventArgs e)
+        void btnCancel_Click(object sender, EventArgs e) => Close();
+
+        void btnSave_Click(object sender, EventArgs e)
         {
-            if (first.Text.Trim() == "" || last.Text.Trim() == "" || email.Text.Trim() == "" || phone.Text.Trim() == "" || account.SelectedValue == null || interviewer.SelectedValue == null)
+            if (txtFirst.Text.Trim() == "" || txtLast.Text.Trim() == "" || txtEmail.Text.Trim() == "" || txtPhone.Text.Trim() == ""
+                || cmbAccount.SelectedValue == null || cmbInterviewer.SelectedValue == null)
             {
                 MessageBox.Show("Complete required fields.");
                 return;
@@ -205,24 +111,18 @@ namespace CallCenterATS.Forms
                             using (SqlCommand q = new SqlCommand(@"INSERT Applicants(ApplicantNumber,FirstName,MiddleInitial,LastName,Email,ContactNumber,AccountID,AssignedInterviewerID,ResumePath,CurrentStage,OverallStatus) VALUES(@no,@f,@m,@l,@e,@p,@a,@i,@r,'Initial Screening','Pending');SELECT SCOPE_IDENTITY();", c, tx))
                             {
                                 q.Parameters.AddWithValue("@no", no);
-                                q.Parameters.AddWithValue("@f", first.Text.Trim());
-                                q.Parameters.AddWithValue("@m", mi.Text.Trim());
-                                q.Parameters.AddWithValue("@l", last.Text.Trim());
-                                q.Parameters.AddWithValue("@e", email.Text.Trim());
-                                q.Parameters.AddWithValue("@p", phone.Text.Trim());
-                                q.Parameters.AddWithValue("@a", account.SelectedValue);
-                                q.Parameters.AddWithValue("@i", interviewer.SelectedValue);
+                                q.Parameters.AddWithValue("@f", txtFirst.Text.Trim());
+                                q.Parameters.AddWithValue("@m", txtMI.Text.Trim());
+                                q.Parameters.AddWithValue("@l", txtLast.Text.Trim());
+                                q.Parameters.AddWithValue("@e", txtEmail.Text.Trim());
+                                q.Parameters.AddWithValue("@p", txtPhone.Text.Trim());
+                                q.Parameters.AddWithValue("@a", cmbAccount.SelectedValue);
+                                q.Parameters.AddWithValue("@i", cmbInterviewer.SelectedValue);
                                 q.Parameters.AddWithValue("@r", rel == "" ? (object)DBNull.Value : rel);
                                 id = Convert.ToInt32(q.ExecuteScalar());
                             }
 
-                            string[] names = {
-                                "Initial Screening",
-                                "Assessment / Exam",
-                                "Initial Interview",
-                                "Final Interview",
-                                "Job Offer"
-                            };
+                            string[] names = { "Initial Screening", "Assessment / Exam", "Initial Interview", "Final Interview", "Job Offer" };
                             for (int n = 0; n < 5; n++)
                             {
                                 using (SqlCommand q = new SqlCommand("INSERT INTO PipelineEvaluations(ApplicantID,StageNumber,StageName,Status) VALUES(@id,@o,@n,'Pending')", c, tx))
@@ -233,7 +133,6 @@ namespace CallCenterATS.Forms
                                     q.ExecuteNonQuery();
                                 }
                             }
-
 
                             tx.Commit();
                             MessageBox.Show("Applicant registered: " + no);
@@ -248,7 +147,6 @@ namespace CallCenterATS.Forms
                     }
                 }
             }
-
             catch (Exception ex)
             {
                 MessageBox.Show("Error saving applicant: " + ex.Message);
