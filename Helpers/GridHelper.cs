@@ -5,7 +5,7 @@ namespace CallCenterATS.Helpers
 {
     public static class GridHelper
     {
-        // Row hover highlight shared by every DataGridView (replaces the copy/pasted handlers).
+        // Row hover highlight shared by every DataGridView.
         public static void EnableRowHover(DataGridView g)
         {
             int hoveredRow = -1;
@@ -35,8 +35,8 @@ namespace CallCenterATS.Helpers
                 DataGridViewRow row = g.Rows[e.RowIndex];
                 if (e.RowIndex == hoveredRow)
                 {
-                    row.DefaultCellStyle.BackColor = Color.FromArgb(219, 234, 254);
-                    row.DefaultCellStyle.SelectionBackColor = Color.FromArgb(29, 78, 216);
+                    row.DefaultCellStyle.BackColor = Color.FromArgb(239, 246, 255);
+                    row.DefaultCellStyle.SelectionBackColor = Color.FromArgb(191, 219, 254);
                 }
                 else
                 {

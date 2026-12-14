@@ -21,6 +21,10 @@ namespace CallCenterATS.UserControls
             InitializeComponent();
             GridHelper.EnableRowHover(dgvSummary);
 
+            // NEW: modern styling + responsive layout
+            ThemeManager.ApplyModern(this);
+            ResponsiveLayout.Cards(this, dgvSummary, pnlCard1, pnlCard2, pnlCard3, pnlCard4);
+
             cards = new[] { pnlCard1, pnlCard2, pnlCard3, pnlCard4 };
             bars = new[] { pnlBar1, pnlBar2, pnlBar3, pnlBar4 };
             k = new[] { lblValue1, lblValue2, lblValue3, lblValue4 };
