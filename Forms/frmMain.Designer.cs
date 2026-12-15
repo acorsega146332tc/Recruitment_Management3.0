@@ -17,6 +17,7 @@ namespace CallCenterATS.Forms
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             this.pnlContent = new System.Windows.Forms.Panel();
             this.pnlTop = new System.Windows.Forms.Panel();
             this.pnlNav = new System.Windows.Forms.FlowLayoutPanel();
@@ -29,8 +30,8 @@ namespace CallCenterATS.Forms
             this.pnlRight = new System.Windows.Forms.Panel();
             this.btnLogout = new System.Windows.Forms.Button();
             this.pnlBrand = new System.Windows.Forms.Panel();
-            this.lblBrand = new System.Windows.Forms.Label();
             this.picLogo = new System.Windows.Forms.PictureBox();
+            this.lblBrand = new System.Windows.Forms.Label();
             this.pnlTop.SuspendLayout();
             this.pnlNav.SuspendLayout();
             this.pnlRight.SuspendLayout();
@@ -61,6 +62,8 @@ namespace CallCenterATS.Forms
             // 
             // pnlNav
             // 
+            this.pnlNav.BackgroundImage = global::CallCenterATS.Properties.Resources.nav;
+            this.pnlNav.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pnlNav.Controls.Add(this.btnDashboard);
             this.pnlNav.Controls.Add(this.btnApplicants);
             this.pnlNav.Controls.Add(this.btnHired);
@@ -78,6 +81,8 @@ namespace CallCenterATS.Forms
             // btnDashboard
             // 
             this.btnDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
+            this.btnDashboard.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnDashboard.BackgroundImage")));
+            this.btnDashboard.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnDashboard.FlatAppearance.BorderSize = 0;
             this.btnDashboard.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
@@ -97,6 +102,8 @@ namespace CallCenterATS.Forms
             // btnApplicants
             // 
             this.btnApplicants.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
+            this.btnApplicants.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnApplicants.BackgroundImage")));
+            this.btnApplicants.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnApplicants.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnApplicants.FlatAppearance.BorderSize = 0;
             this.btnApplicants.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
@@ -116,6 +123,8 @@ namespace CallCenterATS.Forms
             // btnHired
             // 
             this.btnHired.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
+            this.btnHired.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnHired.BackgroundImage")));
+            this.btnHired.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnHired.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnHired.FlatAppearance.BorderSize = 0;
             this.btnHired.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
@@ -135,6 +144,8 @@ namespace CallCenterATS.Forms
             // btnReports
             // 
             this.btnReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
+            this.btnReports.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnReports.BackgroundImage")));
+            this.btnReports.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnReports.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnReports.FlatAppearance.BorderSize = 0;
             this.btnReports.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
@@ -154,6 +165,8 @@ namespace CallCenterATS.Forms
             // btnAccounts
             // 
             this.btnAccounts.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
+            this.btnAccounts.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnAccounts.BackgroundImage")));
+            this.btnAccounts.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnAccounts.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAccounts.FlatAppearance.BorderSize = 0;
             this.btnAccounts.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
@@ -173,6 +186,8 @@ namespace CallCenterATS.Forms
             // btnUsers
             // 
             this.btnUsers.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
+            this.btnUsers.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnUsers.BackgroundImage")));
+            this.btnUsers.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnUsers.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnUsers.FlatAppearance.BorderSize = 0;
             this.btnUsers.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
@@ -191,6 +206,8 @@ namespace CallCenterATS.Forms
             // 
             // pnlRight
             // 
+            this.pnlRight.BackgroundImage = global::CallCenterATS.Properties.Resources.nav;
+            this.pnlRight.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pnlRight.Controls.Add(this.btnLogout);
             this.pnlRight.Dock = System.Windows.Forms.DockStyle.Right;
             this.pnlRight.Location = new System.Drawing.Point(1144, 0);
@@ -201,6 +218,8 @@ namespace CallCenterATS.Forms
             // btnLogout
             // 
             this.btnLogout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
+            this.btnLogout.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnLogout.BackgroundImage")));
+            this.btnLogout.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLogout.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(130)))), ((int)(((byte)(170)))));
             this.btnLogout.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(153)))), ((int)(((byte)(27)))), ((int)(((byte)(27)))));
@@ -218,6 +237,8 @@ namespace CallCenterATS.Forms
             // 
             // pnlBrand
             // 
+            this.pnlBrand.BackgroundImage = global::CallCenterATS.Properties.Resources.nav;
+            this.pnlBrand.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pnlBrand.Controls.Add(this.picLogo);
             this.pnlBrand.Controls.Add(this.lblBrand);
             this.pnlBrand.Dock = System.Windows.Forms.DockStyle.Left;
@@ -225,17 +246,6 @@ namespace CallCenterATS.Forms
             this.pnlBrand.Name = "pnlBrand";
             this.pnlBrand.Size = new System.Drawing.Size(265, 72);
             this.pnlBrand.TabIndex = 0;
-            // 
-            // lblBrand
-            // 
-            this.lblBrand.AutoSize = true;
-            this.lblBrand.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.lblBrand.ForeColor = System.Drawing.Color.White;
-            this.lblBrand.Location = new System.Drawing.Point(68, 21);
-            this.lblBrand.Name = "lblBrand";
-            this.lblBrand.Size = new System.Drawing.Size(171, 25);
-            this.lblBrand.TabIndex = 1;
-            this.lblBrand.Text = "CALL CENTER ATS";
             // 
             // picLogo
             // 
@@ -249,6 +259,18 @@ namespace CallCenterATS.Forms
             this.picLogo.TabIndex = 0;
             this.picLogo.TabStop = false;
             this.picLogo.Click += new System.EventHandler(this.picLogo_Click);
+            // 
+            // lblBrand
+            // 
+            this.lblBrand.AutoSize = true;
+            this.lblBrand.BackColor = System.Drawing.Color.Transparent;
+            this.lblBrand.Font = new System.Drawing.Font("Segoe UI Black", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBrand.ForeColor = System.Drawing.Color.White;
+            this.lblBrand.Location = new System.Drawing.Point(68, 21);
+            this.lblBrand.Name = "lblBrand";
+            this.lblBrand.Size = new System.Drawing.Size(177, 25);
+            this.lblBrand.TabIndex = 1;
+            this.lblBrand.Text = "CALL CENTER ATS";
             // 
             // frmMain
             // 

@@ -152,5 +152,10 @@ namespace CallCenterATS.Forms
                 MessageBox.Show("Error saving applicant: " + ex.Message);
             }
         }
+
+        private void frmRegisterApplicant_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

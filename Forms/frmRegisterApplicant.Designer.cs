@@ -45,9 +45,12 @@ namespace CallCenterATS.Forms
             // lblFirst
             // 
             this.lblFirst.AutoSize = true;
+            this.lblFirst.BackColor = System.Drawing.Color.Transparent;
+            this.lblFirst.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblFirst.ForeColor = System.Drawing.Color.White;
             this.lblFirst.Location = new System.Drawing.Point(25, 25);
             this.lblFirst.Name = "lblFirst";
-            this.lblFirst.Size = new System.Drawing.Size(57, 13);
+            this.lblFirst.Size = new System.Drawing.Size(63, 13);
             this.lblFirst.TabIndex = 0;
             this.lblFirst.Text = "First Name";
             // 
@@ -62,9 +65,12 @@ namespace CallCenterATS.Forms
             // lblMI
             // 
             this.lblMI.AutoSize = true;
+            this.lblMI.BackColor = System.Drawing.Color.Transparent;
+            this.lblMI.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblMI.ForeColor = System.Drawing.Color.White;
             this.lblMI.Location = new System.Drawing.Point(25, 67);
             this.lblMI.Name = "lblMI";
-            this.lblMI.Size = new System.Drawing.Size(65, 13);
+            this.lblMI.Size = new System.Drawing.Size(76, 13);
             this.lblMI.TabIndex = 2;
             this.lblMI.Text = "Middle Initial";
             // 
@@ -78,9 +84,12 @@ namespace CallCenterATS.Forms
             // lblLast
             // 
             this.lblLast.AutoSize = true;
+            this.lblLast.BackColor = System.Drawing.Color.Transparent;
+            this.lblLast.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblLast.ForeColor = System.Drawing.Color.White;
             this.lblLast.Location = new System.Drawing.Point(25, 109);
             this.lblLast.Name = "lblLast";
-            this.lblLast.Size = new System.Drawing.Size(58, 13);
+            this.lblLast.Size = new System.Drawing.Size(62, 13);
             this.lblLast.TabIndex = 4;
             this.lblLast.Text = "Last Name";
             // 
@@ -94,9 +103,12 @@ namespace CallCenterATS.Forms
             // lblEmail
             // 
             this.lblEmail.AutoSize = true;
+            this.lblEmail.BackColor = System.Drawing.Color.Transparent;
+            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblEmail.ForeColor = System.Drawing.Color.White;
             this.lblEmail.Location = new System.Drawing.Point(25, 151);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(32, 13);
+            this.lblEmail.Size = new System.Drawing.Size(35, 13);
             this.lblEmail.TabIndex = 6;
             this.lblEmail.Text = "Email";
             // 
@@ -110,9 +122,12 @@ namespace CallCenterATS.Forms
             // lblPhone
             // 
             this.lblPhone.AutoSize = true;
+            this.lblPhone.BackColor = System.Drawing.Color.Transparent;
+            this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblPhone.ForeColor = System.Drawing.Color.White;
             this.lblPhone.Location = new System.Drawing.Point(25, 193);
             this.lblPhone.Name = "lblPhone";
-            this.lblPhone.Size = new System.Drawing.Size(84, 13);
+            this.lblPhone.Size = new System.Drawing.Size(93, 13);
             this.lblPhone.TabIndex = 8;
             this.lblPhone.Text = "Contact Number";
             // 
@@ -126,9 +141,12 @@ namespace CallCenterATS.Forms
             // lblClassification
             // 
             this.lblClassification.AutoSize = true;
+            this.lblClassification.BackColor = System.Drawing.Color.Transparent;
+            this.lblClassification.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblClassification.ForeColor = System.Drawing.Color.White;
             this.lblClassification.Location = new System.Drawing.Point(25, 235);
             this.lblClassification.Name = "lblClassification";
-            this.lblClassification.Size = new System.Drawing.Size(68, 13);
+            this.lblClassification.Size = new System.Drawing.Size(75, 13);
             this.lblClassification.TabIndex = 10;
             this.lblClassification.Text = "Classification";
             // 
@@ -148,9 +166,12 @@ namespace CallCenterATS.Forms
             // lblAccount
             // 
             this.lblAccount.AutoSize = true;
+            this.lblAccount.BackColor = System.Drawing.Color.Transparent;
+            this.lblAccount.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblAccount.ForeColor = System.Drawing.Color.White;
             this.lblAccount.Location = new System.Drawing.Point(25, 277);
             this.lblAccount.Name = "lblAccount";
-            this.lblAccount.Size = new System.Drawing.Size(105, 13);
+            this.lblAccount.Size = new System.Drawing.Size(114, 13);
             this.lblAccount.TabIndex = 12;
             this.lblAccount.Text = "Account / Campaign";
             // 
@@ -167,9 +188,12 @@ namespace CallCenterATS.Forms
             // lblLob
             // 
             this.lblLob.AutoSize = true;
+            this.lblLob.BackColor = System.Drawing.Color.Transparent;
+            this.lblLob.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblLob.ForeColor = System.Drawing.Color.White;
             this.lblLob.Location = new System.Drawing.Point(25, 319);
             this.lblLob.Name = "lblLob";
-            this.lblLob.Size = new System.Drawing.Size(84, 13);
+            this.lblLob.Size = new System.Drawing.Size(91, 13);
             this.lblLob.TabIndex = 14;
             this.lblLob.Text = "Line of Business";
             // 
@@ -184,9 +208,12 @@ namespace CallCenterATS.Forms
             // lblInterviewer
             // 
             this.lblInterviewer.AutoSize = true;
+            this.lblInterviewer.BackColor = System.Drawing.Color.Transparent;
+            this.lblInterviewer.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblInterviewer.ForeColor = System.Drawing.Color.White;
             this.lblInterviewer.Location = new System.Drawing.Point(25, 361);
             this.lblInterviewer.Name = "lblInterviewer";
-            this.lblInterviewer.Size = new System.Drawing.Size(105, 13);
+            this.lblInterviewer.Size = new System.Drawing.Size(116, 13);
             this.lblInterviewer.TabIndex = 16;
             this.lblInterviewer.Text = "Assigned Interviewer";
             // 
@@ -202,9 +229,12 @@ namespace CallCenterATS.Forms
             // lblResume
             // 
             this.lblResume.AutoSize = true;
+            this.lblResume.BackColor = System.Drawing.Color.Transparent;
+            this.lblResume.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.lblResume.ForeColor = System.Drawing.Color.White;
             this.lblResume.Location = new System.Drawing.Point(25, 403);
             this.lblResume.Name = "lblResume";
-            this.lblResume.Size = new System.Drawing.Size(46, 13);
+            this.lblResume.Size = new System.Drawing.Size(48, 13);
             this.lblResume.TabIndex = 18;
             this.lblResume.Text = "Resume";
             // 
@@ -218,11 +248,15 @@ namespace CallCenterATS.Forms
             // 
             // btnBrowse
             // 
+            this.btnBrowse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(139)))), ((int)(((byte)(125)))));
+            this.btnBrowse.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.btnBrowse.ForeColor = System.Drawing.Color.White;
             this.btnBrowse.Location = new System.Drawing.Point(490, 397);
             this.btnBrowse.Name = "btnBrowse";
             this.btnBrowse.Size = new System.Drawing.Size(80, 29);
             this.btnBrowse.TabIndex = 20;
             this.btnBrowse.Text = "Browse...";
+            this.btnBrowse.UseVisualStyleBackColor = false;
             this.btnBrowse.Click += new System.EventHandler(this.btnBrowse_Click);
             // 
             // btnSave
@@ -256,6 +290,8 @@ namespace CallCenterATS.Forms
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightCyan;
+            this.BackgroundImage = global::CallCenterATS.Properties.Resources.nav;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(634, 611);
             this.Controls.Add(this.lblFirst);
             this.Controls.Add(this.txtFirst);
@@ -283,6 +319,7 @@ namespace CallCenterATS.Forms
             this.Name = "frmRegisterApplicant";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "S";
+            this.Load += new System.EventHandler(this.frmRegisterApplicant_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

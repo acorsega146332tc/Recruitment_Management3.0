@@ -112,5 +112,10 @@ namespace CallCenterATS.UserControls
                 Cursor = Cursors.Default;
             }
         }
+
+        private void viewer_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

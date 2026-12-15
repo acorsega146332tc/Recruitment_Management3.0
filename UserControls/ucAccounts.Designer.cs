@@ -36,17 +36,23 @@ namespace CallCenterATS.UserControls
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.lblTitle.Location = new System.Drawing.Point(20, 15);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(251, 32);
+            this.lblTitle.Size = new System.Drawing.Size(287, 38);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Call Center Accounts";
             // 
             // lblAccountName
             // 
             this.lblAccountName.AutoSize = true;
+            this.lblAccountName.BackColor = System.Drawing.Color.Transparent;
+            this.lblAccountName.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblAccountName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblAccountName.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.lblAccountName.Location = new System.Drawing.Point(20, 67);
             this.lblAccountName.Name = "lblAccountName";
             this.lblAccountName.Size = new System.Drawing.Size(107, 19);
@@ -81,7 +87,6 @@ namespace CallCenterATS.UserControls
             this.btnSave.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSave.FlatAppearance.BorderSize = 0;
             this.btnSave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(128)))), ((int)(((byte)(61)))));
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
             this.btnSave.Location = new System.Drawing.Point(740, 56);
@@ -100,7 +105,6 @@ namespace CallCenterATS.UserControls
             this.btnNew.FlatAppearance.BorderSize = 0;
             this.btnNew.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
             this.btnNew.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
-            this.btnNew.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNew.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnNew.ForeColor = System.Drawing.Color.White;
             this.btnNew.Location = new System.Drawing.Point(870, 56);
@@ -115,7 +119,10 @@ namespace CallCenterATS.UserControls
             // lblLob
             // 
             this.lblLob.AutoSize = true;
+            this.lblLob.BackColor = System.Drawing.Color.Transparent;
+            this.lblLob.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lblLob.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblLob.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.lblLob.Location = new System.Drawing.Point(20, 112);
             this.lblLob.Name = "lblLob";
             this.lblLob.Size = new System.Drawing.Size(113, 19);
@@ -133,16 +140,18 @@ namespace CallCenterATS.UserControls
             // chkActive
             // 
             this.chkActive.AutoSize = true;
+            this.chkActive.BackColor = System.Drawing.Color.Transparent;
             this.chkActive.Checked = true;
             this.chkActive.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkActive.Cursor = System.Windows.Forms.Cursors.Hand;
             this.chkActive.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.chkActive.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.chkActive.Location = new System.Drawing.Point(540, 111);
             this.chkActive.Name = "chkActive";
             this.chkActive.Size = new System.Drawing.Size(70, 23);
             this.chkActive.TabIndex = 8;
             this.chkActive.Text = "Active";
-            this.chkActive.UseVisualStyleBackColor = true;
+            this.chkActive.UseVisualStyleBackColor = false;
             // 
             // dgvAccounts
             // 
@@ -155,7 +164,7 @@ namespace CallCenterATS.UserControls
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvAccounts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvAccounts.BackgroundColor = System.Drawing.Color.White;
+            this.dgvAccounts.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(19)))), ((int)(((byte)(43)))));
             this.dgvAccounts.BorderStyle = System.Windows.Forms.BorderStyle.None;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
@@ -181,7 +190,7 @@ namespace CallCenterATS.UserControls
             this.dgvAccounts.ReadOnly = true;
             this.dgvAccounts.RowTemplate.Height = 32;
             this.dgvAccounts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvAccounts.Size = new System.Drawing.Size(996, 303);
+            this.dgvAccounts.Size = new System.Drawing.Size(1033, 353);
             this.dgvAccounts.TabIndex = 9;
             this.dgvAccounts.SelectionChanged += new System.EventHandler(this.dgvAccounts_SelectionChanged);
             // 
@@ -190,6 +199,8 @@ namespace CallCenterATS.UserControls
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightCyan;
+            this.BackgroundImage = global::CallCenterATS.Properties.Resources.Accounts2;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblAccountName);
             this.Controls.Add(this.txtAccount);
@@ -201,7 +212,8 @@ namespace CallCenterATS.UserControls
             this.Controls.Add(this.chkActive);
             this.Controls.Add(this.dgvAccounts);
             this.Name = "ucAccounts";
-            this.Size = new System.Drawing.Size(1036, 483);
+            this.Size = new System.Drawing.Size(1073, 533);
+            this.Load += new System.EventHandler(this.ucAccounts_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAccounts)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

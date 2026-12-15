@@ -33,17 +33,21 @@ namespace CallCenterATS.UserControls
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblTitle.Location = new System.Drawing.Point(20, 15);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(250, 32);
+            this.lblTitle.Size = new System.Drawing.Size(287, 38);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Recruitment Reports";
             // 
             // lblReportType
             // 
             this.lblReportType.AutoSize = true;
+            this.lblReportType.BackColor = System.Drawing.Color.Transparent;
             this.lblReportType.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblReportType.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblReportType.Location = new System.Drawing.Point(20, 58);
             this.lblReportType.Name = "lblReportType";
             this.lblReportType.Size = new System.Drawing.Size(95, 19);
@@ -68,7 +72,9 @@ namespace CallCenterATS.UserControls
             // lblAccount
             // 
             this.lblAccount.AutoSize = true;
+            this.lblAccount.BackColor = System.Drawing.Color.Transparent;
             this.lblAccount.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblAccount.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblAccount.Location = new System.Drawing.Point(340, 58);
             this.lblAccount.Name = "lblAccount";
             this.lblAccount.Size = new System.Drawing.Size(67, 19);
@@ -89,10 +95,13 @@ namespace CallCenterATS.UserControls
             // lblFrom
             // 
             this.lblFrom.AutoSize = true;
+            this.lblFrom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.lblFrom.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lblFrom.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblFrom.Location = new System.Drawing.Point(695, 58);
+            this.lblFrom.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.lblFrom.Location = new System.Drawing.Point(691, 57);
             this.lblFrom.Name = "lblFrom";
-            this.lblFrom.Size = new System.Drawing.Size(48, 19);
+            this.lblFrom.Size = new System.Drawing.Size(50, 21);
             this.lblFrom.TabIndex = 5;
             this.lblFrom.Text = "From:";
             // 
@@ -108,10 +117,13 @@ namespace CallCenterATS.UserControls
             // lblTo
             // 
             this.lblTo.AutoSize = true;
+            this.lblTo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.lblTo.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lblTo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblTo.Location = new System.Drawing.Point(870, 58);
+            this.lblTo.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.lblTo.Location = new System.Drawing.Point(868, 56);
             this.lblTo.Name = "lblTo";
-            this.lblTo.Size = new System.Drawing.Size(29, 19);
+            this.lblTo.Size = new System.Drawing.Size(31, 21);
             this.lblTo.TabIndex = 7;
             this.lblTo.Text = "To:";
             // 
@@ -130,7 +142,6 @@ namespace CallCenterATS.UserControls
             this.btnGenerate.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnGenerate.FlatAppearance.BorderSize = 0;
             this.btnGenerate.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(128)))), ((int)(((byte)(61)))));
-            this.btnGenerate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnGenerate.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnGenerate.ForeColor = System.Drawing.Color.White;
             this.btnGenerate.Location = new System.Drawing.Point(1030, 49);
@@ -153,15 +164,18 @@ namespace CallCenterATS.UserControls
             this.viewer.Location = new System.Drawing.Point(20, 105);
             this.viewer.Name = "viewer";
             this.viewer.ShowLogo = false;
-            this.viewer.Size = new System.Drawing.Size(996, 358);
+            this.viewer.Size = new System.Drawing.Size(1097, 408);
             this.viewer.TabIndex = 10;
             this.viewer.ToolPanelView = CrystalDecisions.Windows.Forms.ToolPanelViewType.None;
+            this.viewer.Load += new System.EventHandler(this.viewer_Load);
             // 
             // ucReports
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.LightCyan;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.BackgroundImage = global::CallCenterATS.Properties.Resources.Reports;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblReportType);
             this.Controls.Add(this.cmbReportType);
@@ -174,7 +188,7 @@ namespace CallCenterATS.UserControls
             this.Controls.Add(this.btnGenerate);
             this.Controls.Add(this.viewer);
             this.Name = "ucReports";
-            this.Size = new System.Drawing.Size(1036, 483);
+            this.Size = new System.Drawing.Size(1137, 533);
             this.Load += new System.EventHandler(this.ucReports_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

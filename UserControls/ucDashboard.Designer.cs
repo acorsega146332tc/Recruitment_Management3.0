@@ -17,6 +17,7 @@ namespace CallCenterATS.UserControls
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ucDashboard));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -38,6 +39,7 @@ namespace CallCenterATS.UserControls
             this.lblCardTitle4 = new System.Windows.Forms.Label();
             this.lblValue4 = new System.Windows.Forms.Label();
             this.dgvSummary = new System.Windows.Forms.DataGridView();
+            this.label1 = new System.Windows.Forms.Label();
             this.pnlCard1.SuspendLayout();
             this.pnlCard2.SuspendLayout();
             this.pnlCard3.SuspendLayout();
@@ -48,16 +50,21 @@ namespace CallCenterATS.UserControls
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Location = new System.Drawing.Point(20, 15);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(138, 32);
+            this.lblTitle.Size = new System.Drawing.Size(159, 38);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Dashboard";
             // 
             // pnlCard1
             // 
-            this.pnlCard1.BackColor = System.Drawing.Color.White;
+            this.pnlCard1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.pnlCard1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnlCard1.BackgroundImage")));
+            this.pnlCard1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pnlCard1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlCard1.Controls.Add(this.pnlBar1);
             this.pnlCard1.Controls.Add(this.lblCardTitle1);
@@ -81,9 +88,10 @@ namespace CallCenterATS.UserControls
             // lblCardTitle1
             // 
             this.lblCardTitle1.AutoSize = true;
+            this.lblCardTitle1.BackColor = System.Drawing.Color.Transparent;
             this.lblCardTitle1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblCardTitle1.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            this.lblCardTitle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
+            this.lblCardTitle1.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblCardTitle1.Location = new System.Drawing.Point(14, 15);
             this.lblCardTitle1.Name = "lblCardTitle1";
             this.lblCardTitle1.Size = new System.Drawing.Size(116, 19);
@@ -93,9 +101,10 @@ namespace CallCenterATS.UserControls
             // lblValue1
             // 
             this.lblValue1.AutoSize = true;
+            this.lblValue1.BackColor = System.Drawing.Color.Transparent;
             this.lblValue1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblValue1.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold);
-            this.lblValue1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
+            this.lblValue1.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblValue1.Location = new System.Drawing.Point(14, 44);
             this.lblValue1.Name = "lblValue1";
             this.lblValue1.Size = new System.Drawing.Size(40, 47);
@@ -104,7 +113,9 @@ namespace CallCenterATS.UserControls
             // 
             // pnlCard2
             // 
-            this.pnlCard2.BackColor = System.Drawing.Color.White;
+            this.pnlCard2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.pnlCard2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnlCard2.BackgroundImage")));
+            this.pnlCard2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pnlCard2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlCard2.Controls.Add(this.pnlBar2);
             this.pnlCard2.Controls.Add(this.lblCardTitle2);
@@ -128,9 +139,10 @@ namespace CallCenterATS.UserControls
             // lblCardTitle2
             // 
             this.lblCardTitle2.AutoSize = true;
+            this.lblCardTitle2.BackColor = System.Drawing.Color.Transparent;
             this.lblCardTitle2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblCardTitle2.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            this.lblCardTitle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
+            this.lblCardTitle2.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblCardTitle2.Location = new System.Drawing.Point(14, 15);
             this.lblCardTitle2.Name = "lblCardTitle2";
             this.lblCardTitle2.Size = new System.Drawing.Size(175, 19);
@@ -140,6 +152,7 @@ namespace CallCenterATS.UserControls
             // lblValue2
             // 
             this.lblValue2.AutoSize = true;
+            this.lblValue2.BackColor = System.Drawing.Color.Transparent;
             this.lblValue2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblValue2.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold);
             this.lblValue2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(158)))), ((int)(((byte)(11)))));
@@ -151,7 +164,9 @@ namespace CallCenterATS.UserControls
             // 
             // pnlCard3
             // 
-            this.pnlCard3.BackColor = System.Drawing.Color.White;
+            this.pnlCard3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(70)))));
+            this.pnlCard3.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnlCard3.BackgroundImage")));
+            this.pnlCard3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pnlCard3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlCard3.Controls.Add(this.pnlBar3);
             this.pnlCard3.Controls.Add(this.lblCardTitle3);
@@ -175,9 +190,10 @@ namespace CallCenterATS.UserControls
             // lblCardTitle3
             // 
             this.lblCardTitle3.AutoSize = true;
+            this.lblCardTitle3.BackColor = System.Drawing.Color.Transparent;
             this.lblCardTitle3.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblCardTitle3.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            this.lblCardTitle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
+            this.lblCardTitle3.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblCardTitle3.Location = new System.Drawing.Point(14, 15);
             this.lblCardTitle3.Name = "lblCardTitle3";
             this.lblCardTitle3.Size = new System.Drawing.Size(140, 19);
@@ -187,6 +203,7 @@ namespace CallCenterATS.UserControls
             // lblValue3
             // 
             this.lblValue3.AutoSize = true;
+            this.lblValue3.BackColor = System.Drawing.Color.Transparent;
             this.lblValue3.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblValue3.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold);
             this.lblValue3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
@@ -198,7 +215,9 @@ namespace CallCenterATS.UserControls
             // 
             // pnlCard4
             // 
-            this.pnlCard4.BackColor = System.Drawing.Color.White;
+            this.pnlCard4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.pnlCard4.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnlCard4.BackgroundImage")));
+            this.pnlCard4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pnlCard4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlCard4.Controls.Add(this.pnlBar4);
             this.pnlCard4.Controls.Add(this.lblCardTitle4);
@@ -222,9 +241,10 @@ namespace CallCenterATS.UserControls
             // lblCardTitle4
             // 
             this.lblCardTitle4.AutoSize = true;
+            this.lblCardTitle4.BackColor = System.Drawing.Color.Transparent;
             this.lblCardTitle4.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblCardTitle4.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            this.lblCardTitle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
+            this.lblCardTitle4.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblCardTitle4.Location = new System.Drawing.Point(14, 15);
             this.lblCardTitle4.Name = "lblCardTitle4";
             this.lblCardTitle4.Size = new System.Drawing.Size(125, 19);
@@ -234,6 +254,7 @@ namespace CallCenterATS.UserControls
             // lblValue4
             // 
             this.lblValue4.AutoSize = true;
+            this.lblValue4.BackColor = System.Drawing.Color.Transparent;
             this.lblValue4.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblValue4.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold);
             this.lblValue4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(163)))), ((int)(((byte)(74)))));
@@ -254,7 +275,7 @@ namespace CallCenterATS.UserControls
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvSummary.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvSummary.BackgroundColor = System.Drawing.Color.White;
+            this.dgvSummary.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
             this.dgvSummary.BorderStyle = System.Windows.Forms.BorderStyle.None;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(55)))), ((int)(((byte)(95)))));
@@ -283,11 +304,27 @@ namespace CallCenterATS.UserControls
             this.dgvSummary.Size = new System.Drawing.Size(996, 271);
             this.dgvSummary.TabIndex = 5;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(20, 15);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(159, 38);
+            this.label1.TabIndex = 6;
+            this.label1.Text = "Dashboard";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
+            // 
             // ucDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightCyan;
+            this.BackgroundImage = global::CallCenterATS.Properties.Resources.Dashboard;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.pnlCard1);
             this.Controls.Add(this.pnlCard2);
@@ -330,5 +367,6 @@ namespace CallCenterATS.UserControls
         private System.Windows.Forms.Label lblCardTitle4;
         private System.Windows.Forms.Label lblValue4;
         private System.Windows.Forms.DataGridView dgvSummary;
+        private System.Windows.Forms.Label label1;
     }
 }

@@ -45,14 +45,18 @@ namespace CallCenterATS.Forms
             // 
             // lblHeader
             // 
-            this.lblHeader.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblHeader.BackColor = System.Drawing.Color.Transparent;
+            this.lblHeader.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
+            this.lblHeader.ForeColor = System.Drawing.Color.White;
             this.lblHeader.Location = new System.Drawing.Point(20, 15);
             this.lblHeader.Name = "lblHeader";
             this.lblHeader.Size = new System.Drawing.Size(730, 42);
             this.lblHeader.TabIndex = 0;
+            this.lblHeader.Text = "Applicant Recruitment Pipeline";
             // 
             // lblStatus
             // 
+            this.lblStatus.BackColor = System.Drawing.Color.Transparent;
             this.lblStatus.Location = new System.Drawing.Point(20, 60);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(180, 28);
@@ -61,20 +65,26 @@ namespace CallCenterATS.Forms
             // 
             // btnResume
             // 
+            this.btnResume.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.btnResume.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.btnResume.ForeColor = System.Drawing.Color.White;
             this.btnResume.Location = new System.Drawing.Point(745, 55);
             this.btnResume.Name = "btnResume";
             this.btnResume.Size = new System.Drawing.Size(175, 36);
             this.btnResume.TabIndex = 2;
             this.btnResume.Text = "View / Open Resume";
+            this.btnResume.UseVisualStyleBackColor = false;
             this.btnResume.Click += new System.EventHandler(this.btnResume_Click);
             // 
             // lblStage1
             // 
             this.lblStage1.AutoSize = true;
-            this.lblStage1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblStage1.BackColor = System.Drawing.Color.Transparent;
+            this.lblStage1.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStage1.ForeColor = System.Drawing.Color.White;
             this.lblStage1.Location = new System.Drawing.Point(20, 108);
             this.lblStage1.Name = "lblStage1";
-            this.lblStage1.Size = new System.Drawing.Size(132, 19);
+            this.lblStage1.Size = new System.Drawing.Size(177, 25);
             this.lblStage1.TabIndex = 3;
             this.lblStage1.Text = "1. Initial Screening";
             // 
@@ -105,7 +115,7 @@ namespace CallCenterATS.Forms
             this.btnSave1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(139)))), ((int)(((byte)(125)))));
             this.btnSave1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSave1.FlatAppearance.BorderSize = 0;
-            this.btnSave1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave1.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
             this.btnSave1.ForeColor = System.Drawing.Color.White;
             this.btnSave1.Location = new System.Drawing.Point(790, 108);
             this.btnSave1.Name = "btnSave1";
@@ -119,10 +129,12 @@ namespace CallCenterATS.Forms
             // lblStage2
             // 
             this.lblStage2.AutoSize = true;
-            this.lblStage2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblStage2.BackColor = System.Drawing.Color.Transparent;
+            this.lblStage2.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStage2.ForeColor = System.Drawing.Color.White;
             this.lblStage2.Location = new System.Drawing.Point(20, 202);
             this.lblStage2.Name = "lblStage2";
-            this.lblStage2.Size = new System.Drawing.Size(151, 19);
+            this.lblStage2.Size = new System.Drawing.Size(200, 25);
             this.lblStage2.TabIndex = 7;
             this.lblStage2.Text = "2. Assessment / Exam";
             // 
@@ -153,7 +165,7 @@ namespace CallCenterATS.Forms
             this.btnSave2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(139)))), ((int)(((byte)(125)))));
             this.btnSave2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSave2.FlatAppearance.BorderSize = 0;
-            this.btnSave2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave2.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
             this.btnSave2.ForeColor = System.Drawing.Color.White;
             this.btnSave2.Location = new System.Drawing.Point(790, 202);
             this.btnSave2.Name = "btnSave2";
@@ -167,10 +179,12 @@ namespace CallCenterATS.Forms
             // lblStage3
             // 
             this.lblStage3.AutoSize = true;
-            this.lblStage3.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblStage3.BackColor = System.Drawing.Color.Transparent;
+            this.lblStage3.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStage3.ForeColor = System.Drawing.Color.White;
             this.lblStage3.Location = new System.Drawing.Point(20, 296);
             this.lblStage3.Name = "lblStage3";
-            this.lblStage3.Size = new System.Drawing.Size(129, 19);
+            this.lblStage3.Size = new System.Drawing.Size(172, 25);
             this.lblStage3.TabIndex = 11;
             this.lblStage3.Text = "3. Initial Interview";
             // 
@@ -201,7 +215,7 @@ namespace CallCenterATS.Forms
             this.btnSave3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(139)))), ((int)(((byte)(125)))));
             this.btnSave3.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSave3.FlatAppearance.BorderSize = 0;
-            this.btnSave3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave3.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
             this.btnSave3.ForeColor = System.Drawing.Color.White;
             this.btnSave3.Location = new System.Drawing.Point(790, 296);
             this.btnSave3.Name = "btnSave3";
@@ -215,10 +229,12 @@ namespace CallCenterATS.Forms
             // lblStage4
             // 
             this.lblStage4.AutoSize = true;
-            this.lblStage4.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblStage4.BackColor = System.Drawing.Color.Transparent;
+            this.lblStage4.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold);
+            this.lblStage4.ForeColor = System.Drawing.Color.White;
             this.lblStage4.Location = new System.Drawing.Point(20, 390);
             this.lblStage4.Name = "lblStage4";
-            this.lblStage4.Size = new System.Drawing.Size(123, 19);
+            this.lblStage4.Size = new System.Drawing.Size(164, 25);
             this.lblStage4.TabIndex = 15;
             this.lblStage4.Text = "4. Final Interview";
             // 
@@ -249,7 +265,7 @@ namespace CallCenterATS.Forms
             this.btnSave4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(139)))), ((int)(((byte)(125)))));
             this.btnSave4.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSave4.FlatAppearance.BorderSize = 0;
-            this.btnSave4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave4.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
             this.btnSave4.ForeColor = System.Drawing.Color.White;
             this.btnSave4.Location = new System.Drawing.Point(790, 390);
             this.btnSave4.Name = "btnSave4";
@@ -263,10 +279,12 @@ namespace CallCenterATS.Forms
             // lblStage5
             // 
             this.lblStage5.AutoSize = true;
-            this.lblStage5.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblStage5.BackColor = System.Drawing.Color.Transparent;
+            this.lblStage5.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStage5.ForeColor = System.Drawing.Color.White;
             this.lblStage5.Location = new System.Drawing.Point(20, 484);
             this.lblStage5.Name = "lblStage5";
-            this.lblStage5.Size = new System.Drawing.Size(88, 19);
+            this.lblStage5.Size = new System.Drawing.Size(116, 25);
             this.lblStage5.TabIndex = 19;
             this.lblStage5.Text = "5. Job Offer";
             // 
@@ -297,7 +315,7 @@ namespace CallCenterATS.Forms
             this.btnSave5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(139)))), ((int)(((byte)(125)))));
             this.btnSave5.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSave5.FlatAppearance.BorderSize = 0;
-            this.btnSave5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave5.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
             this.btnSave5.ForeColor = System.Drawing.Color.White;
             this.btnSave5.Location = new System.Drawing.Point(790, 484);
             this.btnSave5.Name = "btnSave5";
@@ -310,11 +328,15 @@ namespace CallCenterATS.Forms
             // 
             // btnClose
             // 
+            this.btnClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
+            this.btnClose.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this.btnClose.ForeColor = System.Drawing.Color.White;
             this.btnClose.Location = new System.Drawing.Point(810, 582);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(110, 36);
             this.btnClose.TabIndex = 23;
             this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // frmPipelineEvaluation
@@ -322,6 +344,8 @@ namespace CallCenterATS.Forms
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightCyan;
+            this.BackgroundImage = global::CallCenterATS.Properties.Resources.nav;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(964, 636);
             this.Controls.Add(this.lblHeader);
             this.Controls.Add(this.lblStatus);

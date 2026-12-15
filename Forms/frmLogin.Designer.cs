@@ -30,7 +30,6 @@ namespace CallCenterATS.Forms
             this.pnlBrand = new System.Windows.Forms.Panel();
             this.picLogo = new System.Windows.Forms.PictureBox();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTagline = new System.Windows.Forms.Label();
             this.tlp.SuspendLayout();
             this.pnlCard.SuspendLayout();
             this.pnlBrand.SuspendLayout();
@@ -177,7 +176,6 @@ namespace CallCenterATS.Forms
             this.pnlBrand.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.pnlBrand.Controls.Add(this.picLogo);
             this.pnlBrand.Controls.Add(this.lblTitle);
-            this.pnlBrand.Controls.Add(this.lblTagline);
             this.pnlBrand.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlBrand.Location = new System.Drawing.Point(0, 0);
             this.pnlBrand.Name = "pnlBrand";
@@ -209,19 +207,6 @@ namespace CallCenterATS.Forms
             this.lblTitle.Text = "CALL CENTER\r\nRECRUITMENT ATS";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lblTagline
-            // 
-            this.lblTagline.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.lblTagline.BackColor = System.Drawing.Color.Transparent;
-            this.lblTagline.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblTagline.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(186)))), ((int)(((byte)(202)))), ((int)(((byte)(225)))));
-            this.lblTagline.Location = new System.Drawing.Point(20, 285);
-            this.lblTagline.Name = "lblTagline";
-            this.lblTagline.Size = new System.Drawing.Size(260, 24);
-            this.lblTagline.TabIndex = 2;
-            this.lblTagline.Text = "Applicant Tracking System";
-            this.lblTagline.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // frmLogin
             // 
             this.AcceptButton = this.btnLogin;
@@ -250,7 +235,6 @@ namespace CallCenterATS.Forms
         private System.Windows.Forms.Panel pnlBrand;
         private System.Windows.Forms.PictureBox picLogo;
         private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Label lblTagline;
         private System.Windows.Forms.TableLayoutPanel tlp;
         private System.Windows.Forms.Panel pnlCard;
         private System.Windows.Forms.Label lblWelcome;

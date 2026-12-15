@@ -90,5 +90,10 @@ namespace CallCenterATS.UserControls
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private void ucAccounts_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

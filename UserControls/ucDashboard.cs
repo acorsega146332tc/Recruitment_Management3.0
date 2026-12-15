@@ -75,5 +75,10 @@ namespace CallCenterATS.UserControls
                 LEFT JOIN Applicants a ON a.AccountID = c.AccountID
                 GROUP BY c.AccountName, c.Classification");
         }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
